@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نمایش تصویر از Google Drive</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input {
+            width: 80%;
+            padding: 10px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        img {
+            margin-top: 30px;
+            max-width: 90%;
+            height: auto;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>نمایش تصویر از Google Drive</h1>
+    <p>لینک Google Drive را وارد کنید:</p>
+    <input type="text" id="driveLink" placeholder="https://drive.google.com/file/d/FILE_ID/view?usp=sharing">
+    <button onclick="showImage()">نمایش تصویر</button>
+
+    <div>
+        <img id="image" src="" alt="تصویر شما اینجا نمایش داده می‌شود">
+    </div>
+
+    <script>
+        function showImage() {
+            const link = document.getElementById('driveLink').value;
+            // استخراج FILE_ID از لینک
+            const match = link.match(/\/d\/(.*?)\//);
+            if(match && match[1]) {
+                const fileId = match[1];
+                const directLink = `https://drive.google.com/uc?export=view&id=${fileId}`;
+                document.getElementById('image').src = directLink;
+            } else {
+                alert("لینک معتبر Google Drive وارد کنید!");
+            }
+        }
+    </script>
+</body>
+</html>
