@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نمایش تصویر از Google Drive</title>
+    <title>تبدیل لینک Google Drive به لینک مستقیم تصویر</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -21,34 +21,32 @@
             margin-left: 10px;
             cursor: pointer;
         }
-        img {
+        .output {
             margin-top: 30px;
-            max-width: 90%;
-            height: auto;
-            border: 2px solid #ccc;
-            border-radius: 10px;
+            font-size: 16px;
+            word-break: break-all;
         }
     </style>
 </head>
 <body>
-    <h1>نمایش تصویر از Google Drive</h1>
+    <h1>تبدیل لینک Google Drive به لینک مستقیم تصویر</h1>
     <p>لینک Google Drive را وارد کنید:</p>
     <input type="text" id="driveLink" placeholder="https://drive.google.com/file/d/FILE_ID/view?usp=sharing">
-    <button onclick="showImage()">نمایش تصویر</button>
+    <button onclick="generateDirectLink()">ساخت لینک مستقیم</button>
 
-    <div>
-        <img id="image" src="" alt="تصویر شما اینجا نمایش داده می‌شود">
-    </div>
+    <div class="output" id="directLink"></div>
 
     <script>
-        function showImage() {
-            const link = document.getElementById('driveLink').value;
-            // استخراج FILE_ID از لینک
+        function generateDirectLink() {
+            const link = document.getElementById('driveLink').value.trim();
             const match = link.match(/\/d\/(.*?)\//);
             if(match && match[1]) {
                 const fileId = match[1];
                 const directLink = `https://drive.google.com/uc?export=view&id=${fileId}`;
-                document.getElementById('image').src = directLink;
+                document.getElementById('directLink').innerHTML = `
+                    لینک مستقیم تصویر:<br>
+                    <a href="${directLink}" target="_blank">${directLink}</a>
+                `;
             } else {
                 alert("لینک معتبر Google Drive وارد کنید!");
             }
